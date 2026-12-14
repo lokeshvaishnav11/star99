@@ -108,7 +108,19 @@ const Main = () => {
 
       <Header />
       
-      <ToastContainer hideProgressBar={true} autoClose={1000} />
+<ToastContainer
+  position="top-right"
+  autoClose={1500}
+  hideProgressBar={true}
+  newestOnTop={true}
+  closeOnClick
+  pauseOnHover={false}
+  draggable
+  theme="dark"
+  className="custom-toast-container"
+  toastClassName="custom-toast"
+  bodyClassName="custom-toast-body"
+/>
       <div className="main">
         {!isMobile && (
           <div className="container-fluid ">
