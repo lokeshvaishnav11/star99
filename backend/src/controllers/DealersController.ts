@@ -63,7 +63,7 @@ export class DealersController extends ApiController {
 
     try {
       session.startTransaction();
-      const { _id, username, code, partnership, share, mcom, scom, matcom } = req.body; // Make sure you're sending 'ownPartnership' from frontend
+      const { _id, username, code, partnership, share, mcom, scom, matcom ,fancycom} = req.body; // Make sure you're sending 'ownPartnership' from frontend
 
       // console.log(req.body, "req.body")
       const userToUpdate: any = await User.findById(_id).session(session);
@@ -92,6 +92,16 @@ export class DealersController extends ApiController {
           `Match Commission cannot exceed parent limit (${parent.mcom}%)`
         );
       }
+
+       if (fancycom > parent.fancycom) {
+        await session.abortTransaction();
+        session.endSession();
+        return this.fail(
+          res,
+          `Fancy Commission cannot exceed parent limit (${parent.fancycom}%)`
+        );
+      }
+    
 
       if (scom > parent.scom) {
         await session.abortTransaction();
@@ -144,7 +154,7 @@ export class DealersController extends ApiController {
       userToUpdate.mcom = mcom;
       userToUpdate.scom = scom;
       userToUpdate.matcom = matcom;
-
+      userToUpdate.fancycom = fancycom;
       userToUpdate.code = code;
 
 
@@ -523,6 +533,7 @@ async deleteUser(req: Request, res: Response): Promise<Response> {
       creditRefrences,
       exposerLimit,
       userSetting,
+      fancycom,
     } = req.body;
 
     console.log(req.body, "req body for code");
@@ -821,6 +832,7 @@ async deleteUser(req: Request, res: Response): Promise<Response> {
       phone: phone,
 
       creditRefrences,
+      fancycom,
 
       /*
        * IMPORTANT
@@ -1233,6 +1245,7 @@ async deleteUser(req: Request, res: Response): Promise<Response> {
       matkalimit: 1,
       scom: 1,
       cacom:1,
+      fancycom: 1,
       code: 1,
       parentId: 1,
       role: 1,

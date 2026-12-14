@@ -5199,12 +5199,23 @@ declaremarketresult = async (
 
 
       let commission_value;
+      let fancyCommissionKey: "scom" | "fancycom" = "fancycom";
 
       if (betstatus) {
 
         let betdetails = await Bet.findById(bet_id)
 
         commission_value = betdetails?.stack
+
+          const selectionName = String(
+        betdetails?.selectionName || ""
+    ).trim().toLowerCase();
+
+    const isOverRun = /\bover\s+run\b/i.test(selectionName);
+    const isOnly = /\bonly\b/i.test(selectionName);
+
+    fancyCommissionKey =
+        isOverRun && !isOnly ? "scom" : "fancycom";
 
       } else if (matkabetstatus) {
 
@@ -5288,9 +5299,8 @@ declaremarketresult = async (
 
             } else if (betdata.bet_on == "FANCY") {
 
-              multix = p1info?.scom || 0;
-
-              dmultixu = userData?.scom || 0;
+             multix = p1info?.[fancyCommissionKey] || 0;
+             dmultixu = userData?.[fancyCommissionKey] || 0;
 
             } else {
 
@@ -5514,9 +5524,9 @@ declaremarketresult = async (
 
             } else if (betdata.bet_on == "FANCY") {
 
-              multi = p1info.scom || 0;
+              multi = p1info?.[fancyCommissionKey] || 0;
 
-              lmulti = p2infoh.scom || 0;
+              lmulti = p2infoh?.[fancyCommissionKey] || 0;
 
             } else {
 
@@ -5657,9 +5667,9 @@ declaremarketresult = async (
 
             } else if (betdata.bet_on == "FANCY") {
 
-              lmulti = p3info.scom || 0;
+              lmulti = p3info?.[fancyCommissionKey] || 0;
 
-              dmulti = p2info.scom || 0;
+              dmulti = p2info?.[fancyCommissionKey] || 0;
 
             } else {
 
@@ -5788,9 +5798,9 @@ declaremarketresult = async (
 
             } else if (betdata.bet_on == "FANCY") {
 
-              lmulti = p4info.scom || 0;
+              lmulti = p4info?.[fancyCommissionKey] || 0;
 
-              dmulti = p3info.scom || 0;
+              dmulti = p3info?.[fancyCommissionKey] || 0;
 
             } else {
 
@@ -5925,9 +5935,9 @@ declaremarketresult = async (
 
             } else if (betdata.bet_on == "FANCY") {
 
-              lmulti = p5info?.scom || 0;
+              lmulti = p5info?.[fancyCommissionKey] || 0;
 
-              dmulti = p4info?.scom || 0;
+              dmulti = p4info?.[fancyCommissionKey] || 0;
 
             } else {
 
@@ -6060,9 +6070,9 @@ declaremarketresult = async (
 
             } else if (betdata.bet_on == "FANCY") {
 
-              lmulti = p51info?.scom || 0;
+              lmulti = p51info?.[fancyCommissionKey] || 0;
 
-              dmulti = p41info?.scom || 0;
+              dmulti = p41info?.[fancyCommissionKey] || 0;
 
             } else {
 
